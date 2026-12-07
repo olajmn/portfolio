@@ -1,4 +1,4 @@
-// Places the frame highlight on any [data-spotlight] element.
+// Places the highlight that follows the mouse on any [data-spotlight] element.
 
 // Contents
 // 1. Helpers
@@ -9,8 +9,11 @@
 
 // 1. Helpers
 
+// The position is measured from [data-spotlight-origin] inside the target, if
+// there is one, so a light drawn on that part lines up with the mouse
 function setSpot(target, x, y) {
-    const rect = target.getBoundingClientRect();
+    const origin = target.querySelector('[data-spotlight-origin]') || target;
+    const rect = origin.getBoundingClientRect();
     target.style.setProperty('--spot-x', (x - rect.left) + 'px');
     target.style.setProperty('--spot-y', (y - rect.top) + 'px');
 }
@@ -28,7 +31,7 @@ document.addEventListener('pointermove', function(e) {
 // 3. Touch tap
 // Touch screens have no hover, so a tap places the light and adds .spot-active.
 
-const TAP_GLOW = 1500;  // ms a tap lights up a card before it fades
+const TAP_GLOW = 1500;  // ms a tap lights up a target before it fades
 
 document.addEventListener('pointerdown', function(e) {
     if (e.pointerType === 'mouse') return;

@@ -14,47 +14,33 @@
 /* 1. List and card */
 
 /* One card per row, so a new project adds a row instead of leaving a gap.
-   Every row is as tall as the tallest, so the images share one crop */
+   No frames: the space between rows is what separates the cards */
 .project-grid {
     display: grid;
-    grid-auto-rows: 1fr;
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
+    gap: 120px;
 }
 
-/* Image and text side by side, 1:1. Each card draws only its right and
-   bottom edge, so neighbours share one line */
+/* Image and text side by side, 1:1 */
 .project-card {
-    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    --tint: rgba(0, 0, 0, 0.025);
+    gap: 56px;
     --spot-size: 300px;
 }
 
 .project-body {
     display: flex;
     flex-direction: column;
-    padding: 28px 32px;
 }
 
 
 /* 2. Image */
 
-/* The image fills the row's height, set by the tallest row, and is cropped to it */
+/* The image sets the row's height at 4:3, and is cropped to it */
 .project-image {
     position: relative;
     overflow: hidden;
-    border-right: 1px solid var(--line);
-}
-
-/* Every second row puts its image on the right, so the rows alternate */
-.project-card:nth-child(even) .project-image {
-    order: 1;
-    border-right: none;
-    border-left: 1px solid var(--line);
+    aspect-ratio: 4 / 3;
 }
 
 .project-image img {
@@ -102,7 +88,7 @@
 }
 
 /* flex: 1 lets the description take any spare height, so the stack line and
-   footer sit at the bottom and line up across cards with different text lengths */
+   footer sit at the bottom, level with the bottom of the image */
 .project-description {
     flex: 1;
     font-size: 15px;
@@ -120,6 +106,7 @@
 /* 4. Footer and links */
 
 .project-footer {
+    position: relative;
     padding-top: 16px;
     border-top: 1px solid var(--line);
     display: flex;
@@ -153,56 +140,40 @@
 
 /* 5. Hover */
 
-/* Zoom inside a fixed frame, an even tint, and a frame spotlight. */
-
-/* Only the content zooms — the stack line and footer (with its buttons) stay put */
+/* The image zooms and takes its colour; the title and description zoom a little;
+   the footer's line lights up under the mouse. The stack line and footer stay put */
 .project-card h3,
 .project-description {
     transition: transform 0.5s ease;
 }
 
-/* An even tint over the whole card — only the frame follows the mouse */
-.project-card::after {
+/* A light over the footer's top line, at the mouse's x, equally strong at any
+   height on the card (--spot-x from effects/frameSpotlight.js, measured from the footer) */
+.project-footer::before {
     content: '';
     position: absolute;
-    inset: 0;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
     pointer-events: none;
-    background: var(--tint);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-/* A spotlight that follows the mouse (--spot-x / --spot-y from effects/frameSpotlight.js),
-   masked to a 1px ring over the card's frame.
-   inset: -1px reaches the shared lines on the top/left owned by neighbours. */
-.project-card::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    padding: 1px;
-    pointer-events: none;
-    background: radial-gradient(var(--spot-size) circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-border), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    background: radial-gradient(var(--spot-size) circle at var(--spot-x, 50%) 50%, var(--spot-border), transparent 70%);
     opacity: 0;
     transition: opacity 0.3s ease;
 }
 
 /* Mouse: zoom and light while hovering. Touch: no zoom, and a tap adds
    .spot-active briefly (see effects/frameSpotlight.js); phones' "sticky"
-   hover is ignored, so nothing stays zoomed or lit after a tap. */
+   hover is ignored, so nothing stays zoomed or lit after a tap */
 @media (hover: hover) {
     .project-card:hover .project-image img { transform: scale(1.04); filter: none; }
 
     .project-card:hover h3,
     .project-card:hover .project-description { transform: scale(1.03); }
 
-    .project-card:hover::before,
-    .project-card:hover::after { opacity: 1; }
+    .project-card:hover .project-footer::before { opacity: 1; }
 }
-.project-card.spot-active::before,
-.project-card.spot-active::after { opacity: 1; }
+.project-card.spot-active .project-footer::before { opacity: 1; }
 
 @media (hover: none) {
     .project-card { --spot-size: 180px; }
@@ -217,34 +188,25 @@
 
 /* 6. Mobile */
 
-/* Image over text, at 16:9, and each card only as tall as its own content */
+/* Image over text, at 16:9 */
 @media (max-width: 768px) {
     .project-grid {
-        grid-auto-rows: auto;
+        gap: 72px;
     }
 
     .project-card {
         grid-template-columns: 1fr;
+        gap: 24px;
     }
 
-    .project-image,
-    .project-card:nth-child(even) .project-image {
-        order: 0;
+    .project-image {
         aspect-ratio: 16 / 9;
-        border-right: none;
-        border-left: none;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .project-body {
-        padding: 24px;
     }
 }
 
 
 /* 7. Night mode */
 
-body.night-mode .project-card      { --tint: rgba(255, 255, 255, 0.04); }
 body.night-mode .project-link:hover { color: var(--white); }
 body.night-mode .project-card h3   { color: var(--white); }
 
