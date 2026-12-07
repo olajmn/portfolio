@@ -33,7 +33,6 @@ function addTypewriter(element) {
     observer.observe(element);
 }
 
-addTypewriter(document.querySelector('#about h2'));
 addTypewriter(document.querySelector('#education h2'));
 addTypewriter(document.querySelector('#projects h2'));
 addTypewriter(document.querySelector('#contact h2'));

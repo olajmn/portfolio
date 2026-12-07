@@ -8,7 +8,7 @@ Personal developer portfolio — built with plain HTML, CSS, and vanilla JavaScr
 
 - Custom canvas particle system (pseudo-3D projection, physics-based movement, no library) — revealed in dark mode
 - Dark/light mode toggle
-- Scroll-driven effects (typewriter, fade, hero transform)
+- Scroll-driven effects (typewriter, hero transform)
 
 ## Tech
 
@@ -19,7 +19,7 @@ Personal developer portfolio — built with plain HTML, CSS, and vanilla JavaScr
 ## Structure
 
 ```
-index.html              Page markup (home, about, projects, education, contact)
+index.html              Page markup (home, projects, education, contact)
 assets/images/          Images
 src/
   main.js               Entry point — imports and initializes everything below
@@ -29,9 +29,8 @@ src/
     projectCards/       Project grid and hover, carousel.js, demoPassword.js/.css
   effects/
     anchorScroll.js     Smooth scroll to sections
-    heroScroll.js       Hero title shrinks/moves on scroll
-    typewriter.js       About, Projects, Education and Contact titles type themselves in
-    textFade.js         Bio lines fade based on scroll position
+    heroScroll.js       Hero portrait shrinks/moves on scroll, text follows
+    typewriter.js       Projects, Education and Contact titles type themselves in
     frameSpotlight.js   Frame highlight for cards and navbar (mouse and touch)
   styles/               Base, layout, and night-mode styles
 ```

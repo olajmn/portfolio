@@ -14,7 +14,6 @@ document.addEventListener('click', function(e) {
     const href = anchor.getAttribute('href');
     const offsets = {
         '#home':      70,
-        '#about':     70,
         '#education': 30,
         '#projects':   0,
         '#contact':   70,

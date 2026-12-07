@@ -1,4 +1,4 @@
-// Shrinks and slides the home title up as the page scrolls.
+// Shrinks and slides the home portrait up, with the text under it, as the page scrolls.
 
 // Contents
 // 1. Scroll
@@ -10,24 +10,22 @@
 const homeSection = document.getElementById('home');
 
 if (homeSection) {
-    const homeH1    = homeSection.querySelector('h1');
-    const homeTitle = homeSection.querySelector('.title');
+    const homeImage = homeSection.querySelector('.home-image');
+    const homeText  = homeSection.querySelector('.home-text');
     const scrollRange = 340;
 
     function updateScroll() {
         const progress   = Math.min(window.scrollY / scrollRange, 1);
-        const scale      = 1 - 0.88 * progress;
-        const translateY = -(progress * 220);
+        const scale      = 1 - 0.5 * progress;
+        const translateY = -(progress * 120);
 
-        homeH1.style.transform = `translateY(${translateY}px) scale(${scale})`;
-        homeH1.style.opacity   = progress >= 1 ? '0' : '1';
+        homeImage.style.transform = `translateY(${translateY}px) scale(${scale})`;
 
-        if (homeTitle) {
-            homeTitle.style.transform = `translateY(${translateY}px)`;
-            homeTitle.style.opacity   = progress >= 1 ? '0' : '1';
-        }
+        // Follows the portrait's bottom edge up as it shrinks, at full size
+        const shrink = homeImage.offsetHeight * (1 - scale);
+        homeText.style.transform = `translateY(${translateY - shrink}px)`;
     }
 
     window.addEventListener('scroll', updateScroll, { passive: true });
     updateScroll();
-}              
+}

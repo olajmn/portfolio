@@ -40,7 +40,3 @@ nav, section, footer {
     position: relative;
     z-index: 1;
 }
-
-#name-toggle {
-    cursor: pointer;
-}

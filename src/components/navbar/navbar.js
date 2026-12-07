@@ -1,4 +1,4 @@
-// Builds the navbar and wires the night-mode toggles.
+// Builds the navbar and wires the night-mode toggle.
 
 // Contents
 // 1. Navbar
@@ -21,7 +21,6 @@ function createNavbar() {
         <span class="navbar-divider"></span>
 
         <div class="navbar-links">
-            <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#education">Education</a>
             <a href="#contact">Contact</a>
@@ -60,7 +59,4 @@ export function initNavbar() {
 
     const toggle = document.getElementById('navbar-night-toggle');
     if (toggle) toggle.addEventListener('click', toggleNightMode);
-
-    const nameToggle = document.getElementById('name-toggle');
-    if (nameToggle) nameToggle.addEventListener('click', toggleNightMode);
 }

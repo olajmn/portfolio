@@ -25,8 +25,8 @@ styles.href = new URL('./colorWave.css', import.meta.url).href;
 document.head.append(styles);
 
 // Clicks meant for something else are skipped: links, buttons, the navbar,
-// the name that toggles night mode, and clicks that end a text selection.
-const CLICK_IGNORE = 'a, button, input, textarea, nav, #name-toggle';
+// and clicks that end a text selection.
+const CLICK_IGNORE = 'a, button, input, textarea, nav';
 
 // At most one wave per CLICK_COOLDOWN, so rapid clicking can't pile up rings
 const CLICK_COOLDOWN = 300;    // ms

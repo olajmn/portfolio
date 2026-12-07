@@ -3,10 +3,9 @@
 /* Contents
    1. Sections
    2. Home
-   3. About
-   4. Education
-   5. Contact
-   6. Mobile
+   3. Education
+   4. Contact
+   5. Mobile
 */
 
 /* 1. Sections */
@@ -29,89 +28,53 @@ h2 {
 
 /* 2. Home */
 
+/* Portrait over the name, role and place, one centred column that fills the first view */
 #home {
-    padding-top: 260px;
-    padding-bottom: 40vh;
-    min-height: calc(500px + 40vh);
+    min-height: 100vh;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
-#home h1 {
-    font-size: clamp(48px, 8vw, 96px);
-    font-weight: 300;
-    line-height: 1.0;
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-    transform-origin: left top;
+/* Shrinks toward its top edge on scroll (heroScroll.js) */
+.home-image {
+    transform-origin: center top;
+    margin-bottom: 48px;
 }
 
-#home .title {
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-bottom: 8px;
-}
-
-
-/* 3. About */
-
-#about {
-    padding-top: 40px;
-}
-
-/* Heading and bio form one block, centred against the photo: the two 1fr rows
-   share the leftover height equally above and below it. The photo column is
-   exactly half, so its edges line up with the project rows below. */
-.about-inner {
-    display: grid;
-    grid-template-columns: 1fr 50%;
-    grid-template-rows: 1fr auto auto 1fr;
-    grid-template-areas:
-        ".       image"
-        "heading image"
-        "text    image"
-        ".       image";
-    column-gap: 40px;
-}
-
-#about h2       { grid-area: heading; }
-.about-text     { grid-area: text; }
-
-.about-image {
-    grid-area: image;
-}
-
-.about-image img {
-    width: 100%;
-    height: 480px;
+.home-image img {
+    width: min(360px, 80vw);
+    height: min(440px, 50vh);
     object-fit: cover;
     object-position: top;
     display: block;
     filter: grayscale(100%);
 }
 
-#about p {
+.home-text {
+    max-width: 560px;
+}
+
+.home-text h1 {
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+}
+
+.home-text p {
     font-size: 15px;
     font-weight: 400;
-    line-height: 1.7;
-    max-width: 680px;
-    color: #333;
-    margin-bottom: 27px;
-    text-align: justify;
-}
-
-.bio-line {
-    transition: opacity 0.15s ease;
-}
-
-/* No trailing margin, so the centring against the photo is exact */
-#about p:last-child {
-    margin-bottom: 0;
+    line-height: 1.6;
+    color: var(--gray);
 }
 
 
-/* 4. Education */
+/* 3. Education */
 
 .education-list {
     display: flex;
@@ -145,7 +108,7 @@ h2 {
 .edu-school { color: var(--gray); }
 
 
-/* 5. Contact */
+/* 4. Contact */
 
 #contact {
     padding-top: 160px;
@@ -190,7 +153,7 @@ h2 {
 }
 
 
-/* 6. Mobile */
+/* 5. Mobile */
 
 @media (max-width: 768px) {
 
@@ -199,24 +162,11 @@ h2 {
     }
 
     #home {
-        padding-top: 140px;
-        padding-bottom: 60px;
-        min-height: 0;
+        padding-top: 100px;
     }
 
-    /* Same order as before on phones: heading, photo, text */
-    .about-inner {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-template-areas: "heading" "image" "text";
-    }
-
-    .about-image {
-        margin-bottom: 48px;
-    }
-
-    .about-image img {
-        height: 420px;
+    .home-image {
+        margin-bottom: 32px;
     }
 
     #contact {
