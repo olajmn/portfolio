@@ -17,18 +17,11 @@ nav {
     display: inline-flex;
     align-items: center;
     gap: 16px;
-    padding: 13px 25px;   /* 12px 24px + the 1px frame drawn by ::before */
-    /* the surface: lighter at the top, a touch darker at the bottom, so it reads as curved */
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0.06));
+    padding: 13px 25px;   /* 12px 24px + the 1px frame drawn by ::after */
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border-radius: 100px;
     box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.9),      /* the light rim along the top */
-        inset 0 0 6px rgba(255, 255, 255, 0.15),       /* a faint glow inside the edge */
-        inset 0 -3px 6px rgba(0, 0, 0, 0.08),          /* the bevel: a dark edge along the bottom */
-        inset 8px 0 10px -6px rgba(0, 0, 0, 0.10),     /* ... and at the left end */
-        inset -8px 0 10px -6px rgba(0, 0, 0, 0.10),    /* ... and at the right end */
         0 8px 32px rgba(0, 0, 0, 0.08),
         0 1px 4px rgba(0, 0, 0, 0.04);
     z-index: 100;
@@ -37,24 +30,43 @@ nav {
     --nav-line: rgba(0, 0, 0, 0.15);
 }
 
-/* The lens (lens.js) replaces most of the blur. lens.js sets .has-lens only in
+/* The lens (lens.js) replaces most of the blur, on a layer that reaches
+   --lens-reach past the bar so its edge shows what lies just outside; the bar's
+   overflow clips it to the pill. The bar itself gets no backdrop filter, since
+   that would hide the page from the layer. lens.js sets .has-lens only in
    Chromium: Safari accepts url() here but draws no filter at all, blur included. */
 nav.has-lens {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+nav.has-lens::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--lens-reach));
+    z-index: -1;
+    pointer-events: none;
     backdrop-filter: url(#navbar-lens) blur(4px);
 }
 
-/* The frame: a 1px ring drawn over the edge of the glass, on top of its inset shadows */
-nav::before {
+/* The surface, over the glass and under the links: a 1px frame, then the
+   gradient and inset shadows that make it read as curved */
+nav::after {
     content: '';
     position: absolute;
     inset: 0;
-    padding: 1px;
+    z-index: -1;
     border-radius: inherit;
     pointer-events: none;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    background: var(--nav-line);
+    /* lighter at the top, a touch darker at the bottom */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0.06));
+    box-shadow:
+        inset 0 0 0 1px var(--nav-line),               /* the frame */
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),      /* the light rim along the top */
+        inset 0 0 6px rgba(255, 255, 255, 0.15),       /* a faint glow inside the edge */
+        inset 0 -3px 6px rgba(0, 0, 0, 0.08),          /* the bevel: a dark edge along the bottom */
+        inset 8px 0 10px -6px rgba(0, 0, 0, 0.10),     /* ... and at the left end */
+        inset -8px 0 10px -6px rgba(0, 0, 0, 0.10);    /* ... and at the right end */
 }
 
 /* Holds the lens filter; takes no space */
@@ -131,8 +143,9 @@ nav:hover .navbar-divider     { background: #cfcfcf; }
 
 /* 3. Night mode */
 
-body.night-mode nav                  { background: rgba(0, 0, 0, 0.3); --nav-line: rgba(255, 255, 255, 0.12);
-                                       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 0 6px rgba(255, 255, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.3); }
+body.night-mode nav                  { --nav-line: rgba(255, 255, 255, 0.12); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+body.night-mode nav::after           { background: rgba(0, 0, 0, 0.3);
+                                       box-shadow: inset 0 0 0 1px var(--nav-line), inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 0 6px rgba(255, 255, 255, 0.06); }
 body.night-mode nav:hover .navbar-divider { background: rgba(255, 255, 255, 0.22); }
 
 body.night-mode .navbar-home            { color: rgba(255, 255, 255, 0.4); }
