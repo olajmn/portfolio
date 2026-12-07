@@ -1,4 +1,4 @@
-/* The fixed navbar: its bar, the hover light, and night mode. */
+/* The fixed navbar: its glass bar, hover, and night mode. */
 
 /* Contents
    1. Bar
@@ -20,8 +20,8 @@ nav {
     padding: 13px 25px;   /* 12px 24px + the 1px frame drawn by ::before */
     /* the surface: lighter at the top, a touch darker at the bottom, so it reads as curved */
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0.06));
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     border-radius: 100px;
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.9),      /* the light rim along the top */
@@ -35,7 +35,6 @@ nav {
     white-space: nowrap;
     overflow: hidden;
     --nav-line: rgba(0, 0, 0, 0.15);
-    --spot-size: 150px;
 }
 
 /* The lens (lens.js) replaces most of the blur. lens.js sets .has-lens only in
@@ -44,12 +43,8 @@ nav.has-lens {
     backdrop-filter: url(#navbar-lens) blur(4px);
 }
 
-/* The frame is drawn as a 1px ring instead of a border, because overflow: hidden
-   would clip a highlight placed over a real border.
-   ::before is the resting line, ::after the spotlight that follows the mouse
-   (--spot-x / --spot-y from effects/frameSpotlight.js). */
-nav::before,
-nav::after {
+/* The frame: a 1px ring drawn over the edge of the glass, on top of its inset shadows */
+nav::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -59,16 +54,7 @@ nav::after {
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-}
-
-nav::before {
     background: var(--nav-line);
-}
-
-nav::after {
-    background: radial-gradient(var(--spot-size) circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-border), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
 }
 
 /* Holds the lens filter; takes no space */
@@ -137,18 +123,7 @@ nav::after {
 
 /* 2. Hover */
 
-/* Mouse: light while hovering. Touch: .spot-active stays on the last tap
-   (see effects/frameSpotlight.js); phones' "sticky" hover is ignored. */
-@media (hover: hover) {
-    nav:hover::after          { opacity: 1; }
-}
-nav.spot-active::after        { opacity: 1; }
-
-/* A tap marks one link, so the light is much tighter on touch screens */
-@media (hover: none) {
-    nav { --spot-size: 70px; }
-}
-nav:hover .navbar-divider     { background: #cfcfcf; }   /* a hint, not a flash — the frame spotlight does the main work */
+nav:hover .navbar-divider     { background: #cfcfcf; }
 .navbar-home:hover            { color: #000; }
 .navbar-links a:hover         { color: #000; }
 .navbar-night-toggle:hover    { color: #000; }

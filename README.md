@@ -24,13 +24,13 @@ assets/images/          Images
 src/
   main.js               Entry point — imports and initializes everything below
   components/
-    navbar/             Navbar markup + dark/light mode toggle
+    navbar/             Navbar markup, glass lens (lens.js), dark/light mode toggle
     particles/          Canvas particle animation (has its own README)
     projectCards/       Project grid and hover, carousel.js, demoPassword.js/.css
   effects/
     anchorScroll.js     Smooth scroll to sections
     heroScroll.js       Hero portrait shrinks/moves on scroll, text follows
     typewriter.js       Projects, Education and Contact titles type themselves in
-    frameSpotlight.js   Frame highlight for cards and navbar (mouse and touch)
+    frameSpotlight.js   Frame highlight for the project cards (mouse and touch)
   styles/               Base, layout, and night-mode styles
 ```

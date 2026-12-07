@@ -4,10 +4,10 @@
 // 1. Settings
 //    - LENS_SHIFT
 //    - LENS_BAND
-// 2. Map
-//    - drawLensMap()
-// 3. Filter
+// 2. Filter
 //    - initLens()
+// 3. Map
+//    - drawLensMap()
 
 // 1. Settings
 
@@ -15,41 +15,7 @@ const LENS_SHIFT = 24;    // the largest shift at the edge, in px
 const LENS_BAND = 0.8;    // how far in from the edge the bend reaches, as a share of the end radius
 
 
-// 2. Map
-
-// A displacement map for a pill of w × h: red is the sideways shift, green the
-// vertical one, 128 is none. Each pixel points inward, strongest at the edge.
-function drawLensMap(w, h) {
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    const image = ctx.createImageData(w, h);
-    const r = h / 2;
-    const band = r * LENS_BAND;
-
-    for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-            const px = x + 0.5, py = y + 0.5;
-            const dx = px - Math.min(Math.max(px, r), w - r);
-            const dy = py - r;
-            const dist = Math.hypot(dx, dy);
-            const fromEdge = r - dist;
-            const t = dist > 0 && fromEdge > 0 ? Math.max(0, 1 - fromEdge / band) : 0;
-            const strength = t * t;
-            const i = (y * w + x) * 4;
-            image.data[i]     = 128 - (dx / (dist || 1)) * strength * 127;
-            image.data[i + 1] = 128 - (dy / (dist || 1)) * strength * 127;
-            image.data[i + 2] = 128;
-            image.data[i + 3] = 255;
-        }
-    }
-    ctx.putImageData(image, 0, 0);
-    return canvas.toDataURL();
-}
-
-
-// 3. Filter
+// 2. Filter
 
 // Adds the filter #navbar-lens, used by nav.has-lens in navbar.css, and
 // redraws its map whenever the navbar changes size. Chromium only.
@@ -83,4 +49,38 @@ export function initLens(nav) {
         }
         map.setAttribute('href', drawLensMap(w, h));
     }).observe(nav);
+}
+
+
+// 3. Map
+
+// A displacement map for a pill of w × h: red is the sideways shift, green the
+// vertical one, 128 is none. Each pixel points inward, strongest at the edge.
+function drawLensMap(w, h) {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const image = ctx.createImageData(w, h);
+    const r = h / 2;
+    const band = r * LENS_BAND;
+
+    for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+            const px = x + 0.5, py = y + 0.5;
+            const dx = px - Math.min(Math.max(px, r), w - r);
+            const dy = py - r;
+            const dist = Math.hypot(dx, dy);
+            const fromEdge = r - dist;
+            const t = dist > 0 && fromEdge > 0 ? Math.max(0, 1 - fromEdge / band) : 0;
+            const strength = t * t;
+            const i = (y * w + x) * 4;
+            image.data[i]     = 128 - (dx / (dist || 1)) * strength * 127;
+            image.data[i + 1] = 128 - (dy / (dist || 1)) * strength * 127;
+            image.data[i + 2] = 128;
+            image.data[i + 3] = 255;
+        }
+    }
+    ctx.putImageData(image, 0, 0);
+    return canvas.toDataURL();
 }
