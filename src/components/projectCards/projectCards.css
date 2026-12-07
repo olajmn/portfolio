@@ -50,6 +50,13 @@
     border-right: 1px solid var(--line);
 }
 
+/* Every second row puts its image on the right, so the rows alternate */
+.project-card:nth-child(even) .project-image {
+    order: 1;
+    border-right: none;
+    border-left: 1px solid var(--line);
+}
+
 .project-image img {
     position: absolute;
     inset: 0;
@@ -220,9 +227,12 @@
         grid-template-columns: 1fr;
     }
 
-    .project-image {
+    .project-image,
+    .project-card:nth-child(even) .project-image {
+        order: 0;
         aspect-ratio: 16 / 9;
         border-right: none;
+        border-left: none;
         border-bottom: 1px solid var(--line);
     }
 
