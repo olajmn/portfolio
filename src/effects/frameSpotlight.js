@@ -15,7 +15,6 @@ function setSpot(target, x, y) {
     const origin = target.querySelector('[data-spotlight-origin]') || target;
     const rect = origin.getBoundingClientRect();
     target.style.setProperty('--spot-x', (x - rect.left) + 'px');
-    target.style.setProperty('--spot-y', (y - rect.top) + 'px');
 }
 
 
