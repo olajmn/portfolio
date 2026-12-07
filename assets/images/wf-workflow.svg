@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+    <!-- wf-workflow: the plan of a rotunda, one hall and four porticos, the image behind the Stellata principle -->
+    <rect width="1600" height="1000" fill="#f6f6f4"/>
+
+    <g fill="none" stroke="#0a0a0a" stroke-width="1.5">
+        <rect x="640" y="340" width="320" height="320"/>
+        <circle cx="800" cy="500" r="80"/>
+        <rect x="570" y="440" width="70" height="120"/>
+        <rect x="960" y="440" width="70" height="120"/>
+        <rect x="740" y="270" width="120" height="70"/>
+        <rect x="740" y="660" width="120" height="70"/>
+    </g>
+</svg>

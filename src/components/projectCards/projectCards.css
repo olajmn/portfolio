@@ -1,31 +1,33 @@
-/* The project grid: card, image, text, footer, and hover. The password field is in demoPassword.css. */
+/* The project list: one row per card, with its image, text, footer, and hover. The password field is in demoPassword.css. */
 
 /* Contents
-   1. Grid and card
+   1. List and card
    2. Image
    3. Text
    4. Footer and links
    5. Hover
-   6. Image seam (desktop)
-   7. Mobile
-   8. Night mode
+   6. Mobile
+   7. Night mode
 */
 
 
-/* 1. Grid and card */
+/* 1. List and card */
 
+/* One card per row, so a new project adds a row instead of leaving a gap.
+   Every row is as tall as the tallest, so the images share one crop */
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
 }
 
-/* Each card draws only its right and bottom edge, so neighbours share one line */
+/* Image and text side by side, 1:1. Each card draws only its right and
+   bottom edge, so neighbours share one line */
 .project-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     --tint: rgba(0, 0, 0, 0.025);
@@ -35,39 +37,36 @@
 .project-body {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    padding: 32px;
+    padding: 28px 32px;
 }
 
 
 /* 2. Image */
 
+/* The image fills the row's height, set by the tallest row, and is cropped to it */
 .project-image {
-    aspect-ratio: 16 / 9;
+    position: relative;
     overflow: hidden;
-    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
 }
 
 .project-image img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center top;
     display: block;
-    transition: transform 0.5s ease;
+    filter: grayscale(100%);
+    transition: transform 0.5s ease, filter 0.5s ease;
 }
 
 /* Images stacked on top of each other; carousel.js fades between them */
-.project-image--carousel {
-    position: relative;
-}
-
 .project-image--carousel img {
-    position: absolute;
-    inset: 0;
     object-position: center;
     opacity: 0;
-    transition: opacity 1.2s ease, transform 0.5s ease;
+    transition: opacity 1.2s ease, transform 0.5s ease, filter 0.5s ease;
 }
 
 .project-image--carousel img.is-active {
@@ -83,7 +82,7 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--gray);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .project-card h3 {
@@ -101,15 +100,13 @@
     flex: 1;
     font-size: 15px;
     color: var(--gray);
-    margin-bottom: 24px;
+    margin-bottom: 16px;
 }
 
 .project-stack {
-    font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    margin-bottom: 24px;
+    color: var(--gray);
+    margin-bottom: 16px;
 }
 
 
@@ -189,7 +186,7 @@
    .spot-active briefly (see effects/frameSpotlight.js); phones' "sticky"
    hover is ignored, so nothing stays zoomed or lit after a tap. */
 @media (hover: hover) {
-    .project-card:hover .project-image img { transform: scale(1.04); }
+    .project-card:hover .project-image img { transform: scale(1.04); filter: none; }
 
     .project-card:hover h3,
     .project-card:hover .project-description { transform: scale(1.03); }
@@ -211,23 +208,22 @@
 }
 
 
-/* 6. Image seam (desktop) */
+/* 6. Mobile */
 
-/* The light grey seam between two images reads as white next to dark photos.
-   A 1px shadow on the left card's image covers that part of its right border.
-   Desktop only — on mobile the cards stack and there is no seam. */
-@media (min-width: 769px) {
-    .project-card:nth-child(odd):not(:last-child) .project-image {
-        box-shadow: 1px 0 0 rgba(0, 0, 0, 0.5);
-    }
-}
-
-
-/* 7. Mobile */
-
+/* Image over text, at 16:9, and each card only as tall as its own content */
 @media (max-width: 768px) {
     .project-grid {
+        grid-auto-rows: auto;
+    }
+
+    .project-card {
         grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        aspect-ratio: 16 / 9;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
     }
 
     .project-body {
@@ -236,8 +232,11 @@
 }
 
 
-/* 8. Night mode */
+/* 7. Night mode */
 
 body.night-mode .project-card      { --tint: rgba(255, 255, 255, 0.04); }
 body.night-mode .project-link:hover { color: var(--white); }
 body.night-mode .project-card h3   { color: var(--white); }
+
+/* A line drawing turns to light lines on dark paper, also while hovered */
+body.night-mode .project-card .project-image--drawing img { filter: invert(1); }
