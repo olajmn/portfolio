@@ -51,9 +51,13 @@ function drawLensMap(w, h) {
 
 // 3. Filter
 
-// Adds the filter #navbar-lens, used by backdrop-filter in navbar.css, and
-// redraws its map whenever the navbar changes size.
+// Adds the filter #navbar-lens, used by nav.has-lens in navbar.css, and
+// redraws its map whenever the navbar changes size. Chromium only.
 export function initLens(nav) {
+    // Only Chromium draws an SVG filter in backdrop-filter, and only it has userAgentData
+    if (!('userAgentData' in navigator)) return;
+    nav.classList.add('has-lens');
+
     const svgNS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('class', 'navbar-lens');
