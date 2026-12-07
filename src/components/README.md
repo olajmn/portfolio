@@ -2,7 +2,7 @@
 
 A part of the page that has its own folder.
 
-- `navbar/` — the fixed bar, and the night-mode toggle. One part, so it has no readme of its own.
+- `navbar/` — the fixed bar, its glass lens (`lens.js`), and the night-mode toggle. One part, so it has no readme of its own.
 - `particles/` — the canvas scene shown in night mode, and the colour-wave add-on. Its own description is `particles/README.md`.
 - `projectCards/` — the image carousel and the password field on a project card.
 

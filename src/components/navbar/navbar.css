@@ -19,15 +19,19 @@ nav {
     gap: 16px;
     padding: 13px 25px;   /* 12px 24px + the 1px frame drawn by ::before */
     background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: url(#navbar-lens) blur(4px);   /* the lens is in lens.js */
     border-radius: 100px;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),      /* the light rim along the top */
+        inset 0 0 6px rgba(255, 255, 255, 0.5),        /* a faint glow inside the edge */
+        0 8px 32px rgba(0, 0, 0, 0.08),
+        0 1px 4px rgba(0, 0, 0, 0.04);
     z-index: 100;
     white-space: nowrap;
     overflow: hidden;
     --nav-line: rgba(0, 0, 0, 0.08);
     --spot-size: 150px;
-    --nav-cap: rgba(0, 0, 0, 0.35);   /* darker ends, like brackets: ( … ) */
 }
 
 /* The frame is drawn as a 1px ring instead of a border, because overflow: hidden
@@ -48,15 +52,20 @@ nav::after {
 }
 
 nav::before {
-    background:
-        linear-gradient(to right, var(--nav-cap), transparent 50px, transparent calc(100% - 50px), var(--nav-cap)),
-        var(--nav-line);
+    background: var(--nav-line);
 }
 
 nav::after {
     background: radial-gradient(var(--spot-size) circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-border), transparent 70%);
     opacity: 0;
     transition: opacity 0.3s ease;
+}
+
+/* Holds the lens filter; takes no space */
+.navbar-lens {
+    position: absolute;
+    width: 0;
+    height: 0;
 }
 
 .navbar-home {
@@ -137,7 +146,8 @@ nav:hover .navbar-divider     { background: #cfcfcf; }   /* a hint, not a flash 
 
 /* 3. Night mode */
 
-body.night-mode nav                  { background: rgba(0, 0, 0, 0.3); --nav-line: rgba(255, 255, 255, 0.12); --nav-cap: rgba(255, 255, 255, 0.35); }
+body.night-mode nav                  { background: rgba(0, 0, 0, 0.3); --nav-line: rgba(255, 255, 255, 0.12);
+                                       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 0 6px rgba(255, 255, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.3); }
 body.night-mode nav:hover .navbar-divider { background: rgba(255, 255, 255, 0.22); }
 
 body.night-mode .navbar-home            { color: rgba(255, 255, 255, 0.4); }

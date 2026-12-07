@@ -6,6 +6,8 @@
 //    - toggleNightMode()
 //    - initNavbar()
 
+import { initLens } from './lens.js';
+
 // 1. Navbar
 
 function createNavbar() {
@@ -55,7 +57,10 @@ function toggleNightMode() {
 
 export function initNavbar() {
     const container = document.getElementById('navbar');
-    if (container) container.innerHTML = createNavbar();
+    if (container) {
+        container.innerHTML = createNavbar();
+        initLens(container.querySelector('nav'));
+    }
 
     const toggle = document.getElementById('navbar-night-toggle');
     if (toggle) toggle.addEventListener('click', toggleNightMode);
