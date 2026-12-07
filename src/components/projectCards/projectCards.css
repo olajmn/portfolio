@@ -17,7 +17,7 @@
    No frames: the space between rows is what separates the cards */
 .project-grid {
     display: grid;
-    gap: 120px;
+    gap: 96px;
 }
 
 /* Image and text side by side, 1:1 */
@@ -36,11 +36,11 @@
 
 /* 2. Image */
 
-/* The image sets the row's height at 4:3, and is cropped to it */
+/* The image sets the row's height at 3:2, and is cropped to it */
 .project-image {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
 }
 
 .project-image img {
@@ -87,10 +87,7 @@
     margin-bottom: 12px;
 }
 
-/* flex: 1 lets the description take any spare height, so the stack line and
-   footer sit at the bottom, level with the bottom of the image */
 .project-description {
-    flex: 1;
     font-size: 15px;
     color: var(--gray);
     margin-bottom: 16px;
@@ -105,7 +102,10 @@
 
 /* 4. Footer and links */
 
+/* margin-top: auto takes any spare height above the footer, so the text stays
+   together at the top and the footer sits level with the bottom of the image */
 .project-footer {
+    margin-top: auto;
     position: relative;
     padding-top: 16px;
     border-top: 1px solid var(--line);
