@@ -17,7 +17,7 @@ nav {
     display: inline-flex;
     align-items: center;
     gap: 16px;
-    padding: 13px 25px;   /* 12px 24px + the 1px frame drawn by ::after */
+    padding: 13px 33px;   /* 12px 32px + the 1px frame drawn by ::after */
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border-radius: 100px;
@@ -92,7 +92,7 @@ nav::after {
 
 .navbar-links {
     display: flex;
-    gap: 32px;
+    gap: 36px;
 }
 
 .navbar-links a {
