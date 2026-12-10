@@ -46,7 +46,7 @@ nav.has-lens::before {
     inset: calc(-1 * var(--lens-reach));
     z-index: -1;
     pointer-events: none;
-    backdrop-filter: url(#navbar-lens) blur(4px);
+    backdrop-filter: url(#navbar-lens) blur(2px);
 }
 
 /* The surface, over the glass and under the links: a 1px frame, then the
