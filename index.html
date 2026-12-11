@@ -69,7 +69,19 @@
 
             <article class="project-card" data-spotlight>
                 <div class="project-image project-image--drawing">
-                    <img src="assets/images/wf-workflow.svg" alt="wf-workflow: the plan of a rotunda, the image behind its structural principle" loading="lazy">
+                    <!-- The plan of a rotunda, drawn line by line each time it comes into view (effects/drawIn.js):
+                         the hall first, then the square around it, then the four porticos -->
+                    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" role="img" aria-label="wf-workflow: the plan of a rotunda, the image behind its structural principle" data-draw-in>
+                        <rect width="1600" height="1000" fill="#f6f6f4"/>
+                        <g fill="none" stroke="#0a0a0a" stroke-width="1.5">
+                            <circle cx="800" cy="500" r="80" pathLength="1" style="--draw-delay: 0s"/>
+                            <rect x="640" y="340" width="320" height="320" pathLength="1" style="--draw-delay: 0.6s"/>
+                            <rect x="740" y="270" width="120" height="70" pathLength="1" style="--draw-delay: 1.3s"/>
+                            <rect x="960" y="440" width="70" height="120" pathLength="1" style="--draw-delay: 1.6s"/>
+                            <rect x="740" y="660" width="120" height="70" pathLength="1" style="--draw-delay: 1.9s"/>
+                            <rect x="570" y="440" width="70" height="120" pathLength="1" style="--draw-delay: 2.2s"/>
+                        </g>
+                    </svg>
                 </div>
                 <div class="project-body">
                     <p class="project-label">Methodology</p>

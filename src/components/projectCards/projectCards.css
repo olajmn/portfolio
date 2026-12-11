@@ -43,7 +43,9 @@
     aspect-ratio: 3 / 2;
 }
 
-.project-image img {
+/* A photo, or an inline line drawing (svg), filling the frame */
+.project-image img,
+.project-image svg {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -64,6 +66,23 @@
 
 .project-image--carousel img.is-active {
     opacity: 1;
+}
+
+/* A drawing's lines, each drawn from its start to its end after its --draw-delay;
+   effects/drawIn.js sets .draw-pending, then .is-drawing when it comes into view.
+   The lines have pathLength="1", so a dash of 1 is a whole line */
+.project-image--drawing .draw-pending g > *,
+.project-image--drawing .is-drawing g > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.project-image--drawing .is-drawing g > * {
+    animation: draw-line 0.9s ease-in-out var(--draw-delay, 0s) forwards;
+}
+
+@keyframes draw-line {
+    to { stroke-dashoffset: 0; }
 }
 
 
@@ -166,7 +185,8 @@
    .spot-active briefly (see effects/frameSpotlight.js); phones' "sticky"
    hover is ignored, so nothing stays zoomed or lit after a tap */
 @media (hover: hover) {
-    .project-card:hover .project-image img { transform: scale(1.04); filter: none; }
+    .project-card:hover .project-image img,
+    .project-card:hover .project-image svg { transform: scale(1.04); filter: none; }
 
     .project-card:hover h3,
     .project-card:hover .project-description { transform: scale(1.03); }
@@ -181,6 +201,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .project-card:hover .project-image img,
+    .project-card:hover .project-image svg,
     .project-card:hover h3,
     .project-card:hover .project-description { transform: none; }
 }
@@ -211,4 +232,4 @@ body.night-mode .project-link:hover { color: var(--white); }
 body.night-mode .project-card h3   { color: var(--white); }
 
 /* A line drawing turns to light lines on dark paper, also while hovered */
-body.night-mode .project-card .project-image--drawing img { filter: invert(1); }
+body.night-mode .project-card .project-image--drawing svg { filter: invert(1); }

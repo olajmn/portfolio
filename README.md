@@ -8,7 +8,7 @@ Personal developer portfolio — built with plain HTML, CSS, and vanilla JavaScr
 
 - Custom canvas particle system (pseudo-3D projection, physics-based movement, no library) — revealed in dark mode
 - Dark/light mode toggle
-- Scroll-driven effects (typewriter, hero transform)
+- Scroll-driven effects (typewriter headings, a line drawing that draws itself)
 
 ## Tech
 
@@ -31,5 +31,6 @@ src/
     anchorScroll.js     Smooth scroll to sections
     typewriter.js       Projects and Education titles type themselves in
     frameSpotlight.js   Frame highlight for the project cards (mouse and touch)
+    drawIn.js           The wf-workflow rotunda draws itself on view
   styles/               Base, layout, and night-mode styles
 ```
