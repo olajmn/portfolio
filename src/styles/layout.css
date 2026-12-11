@@ -4,7 +4,7 @@
    1. Sections
    2. Home
    3. Education
-   4. Contact
+   4. Footer
    5. Mobile
 */
 
@@ -25,30 +25,48 @@ h2 {
     min-height: 1.6em;
 }
 
+/* The contact links at the top and in the footer, in the type of a project card's links:
+   grey, darkening on hover */
+.home-links a,
+footer a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.home-links a:hover,
+footer a:hover { color: var(--black); }
+
 
 /* 2. Home */
 
-/* Portrait over the name, role and place, one centred column that fills the first view */
+/* Portrait over the name, role, place, field of work and links, one centred column */
 #home {
-    min-height: 100vh;
-    padding-top: 120px;
-    padding-bottom: 60px;
+    padding-top: 140px;
+    padding-bottom: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
 }
 
-/* Shrinks toward its top edge on scroll (heroScroll.js) */
-.home-image {
-    transform-origin: center top;
-    margin-bottom: 48px;
+/* The section after Home starts closer, so the first view leads into it */
+#home + section {
+    padding-top: 64px;
 }
 
-.home-image img {
-    width: min(360px, 80vw);
-    height: min(440px, 50vh);
+.home-portrait {
+    margin-bottom: 36px;
+}
+
+.home-portrait img {
+    width: 250px;
+    height: 306px;
     object-fit: cover;
     object-position: top;
     display: block;
@@ -56,14 +74,16 @@ h2 {
 }
 
 .home-text {
-    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .home-text h1 {
     font-size: 24px;
     font-weight: 400;
     letter-spacing: -0.01em;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 .home-text p {
@@ -71,6 +91,19 @@ h2 {
     font-weight: 400;
     line-height: 1.6;
     color: var(--gray);
+}
+
+.home-links {
+    display: flex;
+    gap: 24px;
+}
+
+.home-text .home-field {
+    margin-top: 24px;
+    margin-bottom: 28px;
+    font-size: 18px;
+    line-height: 1.4;
+    color: inherit;
 }
 
 
@@ -108,48 +141,26 @@ h2 {
 .edu-school { color: var(--gray); }
 
 
-/* 4. Contact */
+/* 4. Footer */
 
-#contact {
-    padding-top: 160px;
-    padding-bottom: 160px;
+/* The email on the left, the other links on the right, under a thin line; link style is in § 1 */
+footer {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 24px 60px 100px;
 }
 
-#contact a {
-    font-size: clamp(24px, 4vw, 40px);
-    font-weight: 300;
-    color: var(--black);
-    text-decoration: none;
-    border-bottom: 1px solid var(--black);
-    padding-bottom: 2px;
-    transition: opacity 0.2s;
-}
-
-#contact a:hover { opacity: 0.35; }
-
-.contact-icons {
-    margin-top: 32px;
+.footer-inner {
     display: flex;
-    gap: 16px;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
 }
 
-#contact .contact-icons a {
-    color: var(--black);
-    opacity: 1;
-    transition: opacity 0.2s;
-    border-bottom: none;
-    padding-bottom: 0;
-    font-size: inherit;
-}
-
-#contact .contact-icons a:hover {
-    opacity: 0.35;
-}
-
-.contact-icons svg {
-    width: 26px;
-    height: 26px;
-    fill: currentColor;
+.footer-links {
+    display: flex;
+    gap: 24px;
 }
 
 
@@ -162,19 +173,19 @@ h2 {
     }
 
     #home {
-        padding-top: 100px;
+        padding-top: 110px;
     }
 
-    .home-image {
-        margin-bottom: 32px;
-    }
-
-    #contact {
-        padding-top: 80px;
-        padding-bottom: 80px;
+    .home-portrait img {
+        width: 180px;
+        height: 220px;
     }
 
     footer {
-        padding: 28px 24px;
+        padding: 16px 24px 72px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
     }
 }

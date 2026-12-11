@@ -76,13 +76,6 @@ nav::after {
     height: 0;
 }
 
-.navbar-home {
-    color: #aaa;
-    display: flex;
-    align-items: center;
-    transition: color 0.2s;
-}
-
 .navbar-divider {
     width: 1px;
     height: 16px;
@@ -136,7 +129,6 @@ nav::after {
 /* 2. Hover */
 
 nav:hover .navbar-divider     { background: #cfcfcf; }
-.navbar-home:hover            { color: #000; }
 .navbar-links a:hover         { color: #000; }
 .navbar-night-toggle:hover    { color: #000; }
 
@@ -147,9 +139,6 @@ body.night-mode nav                  { --nav-line: rgba(255, 255, 255, 0.12); bo
 body.night-mode nav::after           { background: rgba(0, 0, 0, 0.3);
                                        box-shadow: inset 0 0 0 1px var(--nav-line), inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 0 0 6px rgba(255, 255, 255, 0.06); }
 body.night-mode nav:hover .navbar-divider { background: rgba(255, 255, 255, 0.22); }
-
-body.night-mode .navbar-home            { color: rgba(255, 255, 255, 0.4); }
-body.night-mode .navbar-home:hover      { color: #fff; }
 
 body.night-mode .navbar-links a         { color: rgba(255, 255, 255, 0.4); }
 body.night-mode .navbar-links a:hover   { color: #fff; }

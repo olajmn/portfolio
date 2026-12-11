@@ -13,19 +13,10 @@ import { initLens } from './lens.js';
 function createNavbar() {
     return `
     <nav>
-        <a href="#home" class="navbar-home" aria-label="Home">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
-                <path d="M9 21V12h6v9"/>
-            </svg>
-        </a>
-
-        <span class="navbar-divider"></span>
-
         <div class="navbar-links">
+            <a href="#home">About</a>
             <a href="#projects">Projects</a>
             <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
         </div>
 
         <span class="navbar-divider"></span>

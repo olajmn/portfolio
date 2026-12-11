@@ -35,4 +35,3 @@ function addTypewriter(element) {
 
 addTypewriter(document.querySelector('#education h2'));
 addTypewriter(document.querySelector('#projects h2'));
-addTypewriter(document.querySelector('#contact h2'));

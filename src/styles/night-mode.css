@@ -8,9 +8,10 @@
 
 body.night-mode                        { background-color: #000; color: var(--white); --line: rgba(255, 255, 255, 0.12); --spot-border: rgba(255, 255, 255, 0.7); }
 body.night-mode h2                     { color: rgba(255, 255, 255, 0.6); }
-body.night-mode #contact a             { color: var(--white); border-color: var(--white); }
 
 body.night-mode #particle-canvas       { opacity: 1; }
 body.night-mode #particle-canvas.is-dimmed { opacity: 0.35; }   /* past the hero, see particles.js */
 
 body.night-mode .edu-degree            { color: var(--white); }
+body.night-mode .home-links a:hover,
+body.night-mode footer a:hover         { color: var(--white); }
